@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { site } from "@/data/site";
 
 export async function POST(req: Request) {
   const { name, email, message } = await req.json().catch(() => ({}));
@@ -6,13 +7,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid input" }, { status: 400 });
   }
   try {
-    if (process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL) {
+    if (process.env.RESEND_API_KEY) {
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: "Portfolio <onboarding@resend.dev>",
-          to: [process.env.CONTACT_TO_EMAIL],
+          from: process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>",
+          to: [process.env.CONTACT_TO_EMAIL?.trim() || site.email],
           reply_to: email,
           subject: `Portfolio message from ${name}`,
           text: `From: ${name} <${email}>\n\n${message}`,
