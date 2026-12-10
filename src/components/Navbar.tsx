@@ -49,7 +49,7 @@ export default function Navbar() {
         {/* Center Navigation Dock */}
         <nav
           aria-label="Main"
-          className="glass hidden items-center gap-1 rounded-full px-2 py-1.5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.3)] md:flex"
+          className="glass hidden items-center gap-0.5 rounded-full px-2 py-1.5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.3)] md:flex"
         >
           {navLinks.map((l) => {
             const isActive = active === l.id;
@@ -57,7 +57,7 @@ export default function Navbar() {
               <a
                 key={l.id}
                 href={`#${l.id}`}
-                className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
+                className={`relative rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors duration-200 lg:px-4 ${
                   isActive ? "text-white" : "text-[var(--muted)] hover:text-[var(--fg)]"
                 }`}
               >
@@ -78,7 +78,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5">
           <a
             href="#contact"
-            className="grad-bg hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white shadow-[0_0_24px_-6px_var(--a1)] transition duration-300 hover:scale-105 hover:shadow-[0_0_28px_-4px_var(--a2)] sm:inline-flex"
+            className="grad-bg hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-white shadow-[0_0_24px_-6px_var(--a1)] transition duration-300 hover:scale-105 hover:shadow-[0_0_28px_-4px_var(--a2)] sm:inline-flex"
           >
             Hire Me <ArrowUpRight size={14} />
           </a>

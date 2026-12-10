@@ -34,7 +34,6 @@ export default function About() {
                   alt={`Portrait of ${site.name}`}
                   fill
                   sizes="(max-width: 640px) 256px, 288px"
-                  priority
                   className="object-cover object-top transition-transform duration-500 hover:scale-105"
                 />
               </div>
