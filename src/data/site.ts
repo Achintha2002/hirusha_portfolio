@@ -74,14 +74,12 @@ export const skillGroups: { title: string; items: [string, number][] }[] = [
 ];
 
 // Repo names shown first (must match your GitHub repo names exactly)
-export const featured: string[] = [];
+export const featured: string[] = ["Medi-care", "Vehicle-Rental-Service", "Recipe-share", "SmartLicense"];
 
 // Used when the GitHub API fails or you have no public repos yet
 export const fallbackProjects = [
-  { name: "SmartLicense", description: "Online driving licence application and management system: applicant onboarding, driving school enrolment, online payments and a 40-question MCQ exam, plus a C# WinForms admin panel.", language: "C#" as string | null, stars: 0, topics: ["react", "aspnet-web-api", "mysql"], url: "https://github.com/hirushabhashitha", demo: "" },
-  { name: "Common-Table", description: "Recipe sharing and cooking platform with multi-field search, serving calculator, guided cook mode with timers, ratings, comments and JWT authentication.", language: "JavaScript" as string | null, stars: 0, topics: ["react", "express", "mongodb"], url: "https://github.com/hirushabhashitha", demo: "" },
-  { name: "Driftway", description: "Full-stack vehicle rental platform for cars, scooters and vans with filtering, bookings, fleet admin, role-based access and printable invoices.", language: "TypeScript" as string | null, stars: 0, topics: ["nextjs", "spring-boot", "postgresql"], url: "https://github.com/hirushabhashitha", demo: "" },
-  { name: "Medi-Care", description: "Hospital management system covering patients, appointments, medical records, pharmacy, lab, billing and audit trails with role-based dashboards.", language: "TypeScript" as string | null, stars: 0, topics: ["nextjs", "tailwind", "sqlite"], url: "https://github.com/hirushabhashitha", demo: "" },
-  { name: "JobSpot", description: "Mobile job search and recruitment app with OTP authentication, saved jobs, application tracking and push notifications using Firebase.", language: "Kotlin" as string | null, stars: 0, topics: ["kotlin", "firebase"], url: "https://github.com/hirushabhashitha", demo: "" },
-  { name: "UrbanEats", description: "Food ordering and management system with a real-time cart, feedback module and an admin dashboard for menu, inventory and order tracking.", language: "PHP" as string | null, stars: 0, topics: ["php", "mysql", "javascript"], url: "https://github.com/hirushabhashitha", demo: "" },
+  { name: "Medi-care", description: "Full-stack hospital management system for patient records, appointments, consultations, labs, pharmacy, admissions, billing, and staff workflows.", language: "TypeScript" as string | null, stars: 0, topics: ["Next.js", "TypeScript", "Prisma", "SQLite"], url: `https://github.com/${site.github}/Medi-care`, demo: "" },
+  { name: "Vehicle-Rental-Service", description: "Vehicle rental platform for discovering vehicles, managing bookings, operating fleets, and issuing printable receipts.", language: "TypeScript" as string | null, stars: 0, topics: ["Next.js", "Spring Boot", "PostgreSQL", "JWT"], url: `https://github.com/${site.github}/Vehicle-Rental-Service`, demo: "" },
+  { name: "Recipe-share", description: "Recipe-sharing app with discovery search, personal collections, adjustable servings, and guided cooking with timers.", language: "JavaScript" as string | null, stars: 0, topics: ["React", "Express", "MongoDB", "Vite"], url: `https://github.com/${site.github}/Recipe-share`, demo: "" },
+  { name: "SmartLicense", description: "Driving licence management platform with an applicant web app, ASP.NET Core API, and Windows administration client.", language: "C#" as string | null, stars: 1, topics: ["React", "ASP.NET Core", "MySQL", "WinForms"], url: `https://github.com/${site.github}/SmartLicense`, demo: "" },
 ];

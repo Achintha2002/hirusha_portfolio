@@ -20,20 +20,27 @@ export async function getProjects(): Promise<Project[]> {
     });
     if (!res.ok) throw new Error(`GitHub ${res.status}`);
     const repos = (await res.json()) as Repo[];
-    const list: Project[] = repos
-      .filter((r) => !r.fork && r.name !== site.github)
-      .map((r) => ({
+    const repositories = new Map(
+      repos
+        .filter((r) => !r.fork && featured.includes(r.name))
+        .map((r) => {
+          const fallback = fallbackProjects.find((project) => project.name === r.name);
+          return [r.name, {
         name: r.name,
-        description: r.description ?? "No description yet.",
+        description: r.description?.trim() || fallback?.description || "No description yet.",
         language: r.language,
         stars: r.stargazers_count,
-        topics: r.topics ?? [],
+        topics: r.topics?.length ? r.topics : fallback?.topics ?? [],
         url: r.html_url,
         demo: r.homepage && /^https?:\/\//.test(r.homepage) ? r.homepage : "",
-      }));
-    const rank = (n: string) => { const i = featured.indexOf(n); return i === -1 ? 999 : i; };
-    list.sort((a, b) => rank(a.name) - rank(b.name));
-    return list.length ? list : fallbackProjects;
+          }] as const;
+        })
+    );
+    const selected = featured.flatMap((name) => {
+      const project = repositories.get(name);
+      return project ? [project] : [];
+    });
+    return selected.length ? selected : fallbackProjects;
   } catch {
     return fallbackProjects;
   }
