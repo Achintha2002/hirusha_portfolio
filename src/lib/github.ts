@@ -20,7 +20,7 @@ export async function getProjects(): Promise<Project[]> {
     });
     if (!res.ok) throw new Error(`GitHub ${res.status}`);
     const repos = (await res.json()) as Repo[];
-    const repositories = new Map(
+    const repositories = new Map<string, Project>(
       repos
         .filter((r) => !r.fork && featured.includes(r.name))
         .map((r) => {
