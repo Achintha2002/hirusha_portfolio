@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowDown, Download, Mail, MapPin, Sparkles } from "lucide-react";
-import { site } from "@/data/site";
+import { ArrowDown, ArrowUpRight, Download, GraduationCap, Mail, MapPin } from "lucide-react";
+import { education, site, skillGroups, stats } from "@/data/site";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
 function useTyping(words: string[]) {
@@ -29,145 +29,158 @@ const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transiti
 
 export default function Hero() {
   const typed = useTyping(site.roles);
-  const social =
-    "glass grid h-11 w-11 place-items-center rounded-full transition duration-300 hover:-translate-y-1 hover:border-[var(--a2)] hover:shadow-[0_0_24px_-4px_var(--a2)]";
+  const coreSkills = ["React.js", "Next.js", "ASP.NET / C#", "Spring Boot / Java", "Node.js / Express", "MySQL"];
+  const social = "glass grid h-10 w-10 place-items-center rounded-full transition duration-300 hover:-translate-y-1 hover:border-[var(--a2)]";
 
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-5 pb-16 pt-28 sm:px-8 lg:px-12"
+      className="relative isolate min-h-screen overflow-hidden bg-[var(--bg)] px-5 pb-12 pt-28 sm:px-8 lg:px-12"
     >
-      <div className="grid-bg absolute inset-0" aria-hidden="true" />
-      <div className="blob left-[5%] top-[12%] h-80 w-80 bg-[var(--a1)]" aria-hidden="true" />
-      <div
-        className="blob bottom-[8%] right-[6%] h-96 w-96 bg-[var(--a2)]"
-        style={{ animationDelay: "-6s" }}
-        aria-hidden="true"
-      />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(255,255,255,0.07),transparent_58%)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-[var(--a1)] opacity-[0.08] blur-[120px]" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 md:grid-cols-12 md:gap-10">
+      <div className="relative z-10 mx-auto max-w-7xl">
         <motion.div
-          className="text-center md:col-span-7 md:text-left"
-          initial="hidden"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.12 } } }}
+          className="mb-9 sm:mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
         >
-          <motion.div variants={item} className="mb-5 inline-flex max-w-full items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-left text-xs font-medium backdrop-blur-md">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-            </span>
-            <span className="text-[var(--muted)]">Available for Software Engineering Internships</span>
-          </motion.div>
-
-          <motion.p variants={item} className="text-base font-medium text-[var(--muted)] sm:text-lg">
-            Hello, I’m
-          </motion.p>
-
-          <motion.h1
-            variants={item}
-            className="mt-2 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl"
-          >
-            <span className="grad-text">{site.name}</span>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--a1)]">
+            Portfolio <span className="px-2 text-[var(--muted)]">/</span> Software Engineer
+          </p>
+          <h1 className="mt-4 flex flex-col text-[clamp(3.5rem,9.5vw,8rem)] font-bold uppercase leading-[0.78] tracking-[-0.075em] sm:flex-row sm:flex-wrap sm:gap-x-5">
+            {site.name.split(" ").map((part, index) => (
+              <span key={part} className={index === 0 ? "text-[var(--fg)]" : "text-[var(--muted)]"}>
+                {part}
+              </span>
+            ))}
           </motion.h1>
-
-          <motion.p
-            variants={item}
-            className="mt-4 min-h-9 text-xl font-semibold sm:text-2xl xl:text-3xl"
-            aria-label={site.roles.join(", ")}
-          >
-            {typed}
-            <span className="caret text-[var(--a2)]">|</span>
-          </motion.p>
-
-          <motion.p
-            variants={item}
-            className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg md:mx-0"
-          >
-            {site.tagline}
-          </motion.p>
-
-          <motion.div variants={item} className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
-            <a
-              href="#projects"
-              className="grad-bg flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_-6px_var(--a1)] transition duration-300 hover:scale-105 hover:shadow-[0_0_36px_-4px_var(--a2)] sm:text-base"
-            >
-              <Sparkles size={18} /> View Projects
-            </a>
-            <a
-              href={site.cv}
-              download
-              className="glass flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition duration-300 hover:scale-105 hover:border-[var(--a2)] sm:text-base"
-            >
-              <Download size={18} /> Download CV
-            </a>
-          </motion.div>
-
-          <motion.div variants={item} className="mt-8 flex justify-center gap-3 md:justify-start">
-            <a
-              className={social}
-              href={`https://github.com/${site.github}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="h-5 w-5" />
-            </a>
-            <a
-              className={social}
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="h-5 w-5" />
-            </a>
-            <a className={social} href={`mailto:${site.email}`} aria-label="Email">
-              <Mail size={20} />
-            </a>
-          </motion.div>
+          <p className="mt-4 flex min-h-7 items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] sm:text-base">
+            <span className="h-2 w-2 rounded-full bg-[var(--a1)] shadow-[0_0_14px_var(--a1)]" />
+            <span>{typed}</span>
+            <span className="caret text-[var(--a1)]">|</span>
+          </p>
         </motion.div>
 
-        <motion.div
-          className="relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none"
-          initial={{ opacity: 0, y: 28, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          <div className="grad-bg absolute -inset-3 rounded-[2.2rem] opacity-25 blur-2xl" aria-hidden="true" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--card)] shadow-2xl">
-            <Image
-              src="/profile.jpg"
-              alt={`Portrait of ${site.name}`}
-              fill
-              sizes="(max-width: 768px) 80vw, (max-width: 1280px) 40vw, 480px"
-              priority
-              className="object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/5 to-slate-950/10" aria-hidden="true" />
-            <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/40 px-3 py-2 text-xs font-medium text-white backdrop-blur-md sm:left-5 sm:top-5 sm:text-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              </span>
-              Open to opportunities
+        <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.9fr)_minmax(0,1fr)] lg:gap-7">
+          <motion.article
+            className="glass order-2 flex flex-col justify-between p-5 sm:p-6 lg:order-1"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.15 }}
+          >
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--a1)]">Developer profile</p>
+              <p className="mt-4 text-sm leading-6 text-[var(--muted)] sm:text-base">{site.tagline}</p>
+              <div className="mt-6 grid grid-cols-3 gap-2 border-y border-[var(--line)] py-4">
+                {stats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-xl font-bold text-[var(--a1)] sm:text-2xl">{stat.value}+</p>
+                    <p className="mt-1 text-[10px] leading-tight text-[var(--muted)] sm:text-xs">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7">
-              <p className="text-sm font-medium text-white/75">{site.role}</p>
-              <p className="mt-1 text-2xl font-semibold text-white sm:text-3xl">{site.roles[1]}</p>
-              <p className="mt-2 flex items-center gap-1.5 text-sm text-white/75">
-                <MapPin size={15} aria-hidden="true" />
-                {site.location}
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--a1)] px-4 py-2.5 text-sm font-bold text-[#182018] transition hover:-translate-y-0.5 hover:bg-[var(--a2)]"
+              >
+                View projects <ArrowUpRight size={16} />
+              </a>
+              <a
+                href={site.cv}
+                download
+                className="glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--a1)]"
+              >
+                <Download size={15} /> CV
+              </a>
+            </div>
+            <div className="mt-5 flex gap-2">
+              <a className={social} href={`https://github.com/${site.github}`} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <GithubIcon className="h-4 w-4" />
+              </a>
+              <a className={social} href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <LinkedinIcon className="h-4 w-4" />
+              </a>
+              <a className={social} href={`mailto:${site.email}`} aria-label="Email">
+                <Mail size={17} />
+              </a>
+            </div>
+          </motion.article>
+
+          <motion.div
+            className="relative order-1 mx-auto w-full max-w-sm md:col-span-2 lg:order-2 lg:col-span-1 lg:max-w-none"
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08 }}
+          >
+            <div className="absolute -inset-2 rounded-2xl border border-[var(--line)]" aria-hidden="true" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#b7b9b6]">
+              <Image
+                src="/profile.jpg"
+                alt={`Portrait of ${site.name}`}
+                fill
+                sizes="(max-width: 768px) 84vw, (max-width: 1024px) 42vw, 32vw"
+                priority
+                className="object-cover object-top grayscale"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#202222]/90 via-transparent to-[#202222]/5" aria-hidden="true" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-6 sm:left-6 sm:right-6">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Based in</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-lg font-semibold text-white">
+                    <MapPin size={16} className="text-[var(--a1)]" /> {site.location}
+                  </p>
+                </div>
+                <span className="mb-1 h-2.5 w-2.5 rounded-full bg-[var(--a1)] shadow-[0_0_16px_var(--a1)]" aria-label="Open to opportunities" />
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.aside
+            className="glass order-3 space-y-6 p-5 sm:p-6"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.22 }}
+          >
+            <div>
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[var(--a1)]">
+                <GraduationCap size={15} /> Education
+              </p>
+              <h2 className="mt-3 text-lg font-semibold leading-snug">{education[0].degree}</h2>
+              <p className="mt-1 text-sm text-[var(--muted)]">{education[0].school}</p>
+              <p className="mt-2 text-xs font-medium text-[var(--muted)]">{education[0].period}</p>
+            </div>
+
+            <div className="border-t border-[var(--line)] pt-5">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--a1)]">Core skills</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {coreSkills.map((skill) => (
+                  <span key={skill} className="rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-medium text-[var(--fg)]">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-4 text-xs text-[var(--muted)]">
+                {skillGroups.length} areas of focus <span className="px-1 text-[var(--a1)]">/</span> always learning
               </p>
             </div>
-          </div>
-        </motion.div>
+
+            <p className="border-l-2 border-[var(--a1)] pl-3 text-sm leading-6 text-[var(--muted)]">
+              {site.story[1]}
+            </p>
+          </motion.aside>
+        </div>
       </div>
 
       <motion.a
         href="#about"
         aria-label="Scroll down"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-[var(--muted)] transition hover:text-[var(--fg)] md:block"
+        className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 text-[var(--muted)] transition hover:text-[var(--a1)] md:block"
         animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Infinity, duration: 1.8 }}
       >
