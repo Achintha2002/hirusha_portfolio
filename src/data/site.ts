@@ -73,8 +73,6 @@ export const skillGroups: { title: string; items: [string, number][] }[] = [
   { title: "Mobile & Tools", items: [["Flutter / Dart", 65], ["Kotlin", 65], ["Git & GitHub", 85], ["VS Code / Visual Studio", 90]] },
 ];
 
-export const learning = ["Cloud services", "System Design", "Testing", "Docker"];
-
 // Repo names shown first (must match your GitHub repo names exactly)
 export const featured: string[] = [];
 

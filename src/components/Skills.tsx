@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
-import { Database, Layout, Server, Smartphone, Sparkles, Wrench, type LucideIcon } from "lucide-react";
-import { learning, skillGroups } from "@/data/site";
+import { Database, Layout, Server, Smartphone, Wrench, type LucideIcon } from "lucide-react";
+import { skillGroups } from "@/data/site";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
@@ -132,33 +132,6 @@ export default function Skills() {
         })}
       </div>
 
-      {/* Currently Learning Banner */}
-      <Reveal className="mt-10" delay={0.15}>
-        <div className="glass relative overflow-hidden p-6 sm:p-7">
-          <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-emerald-300/80 to-sky-300/80" aria-hidden="true" />
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-300 to-sky-300 text-[#25302b] shadow-md">
-                <Sparkles size={18} />
-              </span>
-              <div>
-                <h3 className="text-base font-bold sm:text-lg">Currently Exploring</h3>
-                <p className="text-xs text-[var(--muted)]">Expanding my engineering toolkit next</p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {learning.map((l) => (
-                <span
-                  key={l}
-                  className="rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-1.5 text-sm font-medium transition hover:-translate-y-0.5 hover:border-[var(--a3)] hover:shadow-[0_0_20px_-6px_var(--a3)]"
-                >
-                  {l}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Reveal>
     </section>
   );
 }
