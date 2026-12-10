@@ -16,30 +16,30 @@ type ThemeAccent = {
 const accents: Record<string, ThemeAccent> = {
   Frontend: {
     icon: Layout,
-    grad: "from-cyan-400 to-indigo-500",
-    glow: "group-hover:shadow-[0_0_40px_-10px_rgba(6,182,212,0.45)]",
-    badge: "text-cyan-400 border-cyan-400/30 bg-cyan-400/10",
+    grad: "from-sky-300 to-teal-300",
+    glow: "group-hover:shadow-[0_0_30px_-12px_rgba(125,211,252,0.24)]",
+    badge: "text-sky-100 border-sky-300/25 bg-sky-300/10",
     subtitle: "UI & Interactive Web",
   },
   Backend: {
     icon: Server,
-    grad: "from-violet-500 to-fuchsia-500",
-    glow: "group-hover:shadow-[0_0_40px_-10px_rgba(168,85,247,0.45)]",
-    badge: "text-violet-400 border-violet-400/30 bg-violet-400/10",
+    grad: "from-indigo-300 to-violet-300",
+    glow: "group-hover:shadow-[0_0_30px_-12px_rgba(165,180,252,0.22)]",
+    badge: "text-indigo-100 border-indigo-300/25 bg-indigo-300/10",
     subtitle: "APIs & Architecture",
   },
   Databases: {
     icon: Database,
-    grad: "from-emerald-400 to-teal-500",
-    glow: "group-hover:shadow-[0_0_40px_-10px_rgba(16,185,129,0.45)]",
-    badge: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
+    grad: "from-emerald-300 to-green-300",
+    glow: "group-hover:shadow-[0_0_30px_-12px_rgba(110,231,183,0.22)]",
+    badge: "text-emerald-100 border-emerald-300/25 bg-emerald-300/10",
     subtitle: "Data & Persistence",
   },
   "Mobile & Tools": {
     icon: Smartphone,
-    grad: "from-amber-400 to-rose-500",
-    glow: "group-hover:shadow-[0_0_40px_-10px_rgba(245,158,11,0.45)]",
-    badge: "text-amber-400 border-amber-400/30 bg-amber-400/10",
+    grad: "from-amber-300 to-orange-300",
+    glow: "group-hover:shadow-[0_0_30px_-12px_rgba(252,211,77,0.2)]",
+    badge: "text-amber-100 border-amber-300/25 bg-amber-300/10",
     subtitle: "Cross-Platform & DevOps",
   },
 };
@@ -59,9 +59,9 @@ export default function Skills() {
         {skillGroups.map((g, gi) => {
           const theme = accents[g.title] ?? {
             icon: Wrench,
-            grad: "from-indigo-500 to-cyan-400",
-            glow: "group-hover:shadow-[0_0_40px_-10px_rgba(99,102,241,0.45)]",
-            badge: "text-indigo-400 border-indigo-400/30 bg-indigo-400/10",
+            grad: "from-slate-300 to-sky-300",
+            glow: "group-hover:shadow-[0_0_30px_-12px_rgba(148,163,184,0.2)]",
+            badge: "text-slate-100 border-slate-300/25 bg-slate-300/10",
             subtitle: "Engineering Stack",
           };
           const Icon = theme.icon;
@@ -72,13 +72,13 @@ export default function Skills() {
                 className={`glass group relative h-full overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 sm:p-7 ${theme.glow}`}
               >
                 {/* Top accent bar */}
-                <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.grad} opacity-80`} />
+                <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.grad} opacity-60`} />
 
                 {/* Card Header */}
                 <div className="mb-6 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
                     <span
-                      className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${theme.grad} text-white shadow-lg transition-transform duration-300 group-hover:scale-105`}
+                      className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${theme.grad} text-[#26332f] shadow-sm transition-transform duration-300 group-hover:scale-105`}
                     >
                       <Icon size={20} />
                     </span>
@@ -135,10 +135,10 @@ export default function Skills() {
       {/* Currently Learning Banner */}
       <Reveal className="mt-10" delay={0.15}>
         <div className="glass relative overflow-hidden p-6 sm:p-7">
-          <div className="grad-bg absolute inset-y-0 left-0 w-1.5" aria-hidden="true" />
+          <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-emerald-300/80 to-sky-300/80" aria-hidden="true" />
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <span className="grad-bg grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-300 to-sky-300 text-[#25302b] shadow-md">
                 <Sparkles size={18} />
               </span>
               <div>
