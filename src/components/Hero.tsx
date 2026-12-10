@@ -56,7 +56,7 @@ export default function Hero() {
                 {part}
               </span>
             ))}
-          </motion.h1>
+          </h1>
           <p className="mt-4 flex min-h-7 items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] sm:text-base">
             <span className="h-2 w-2 rounded-full bg-[var(--a1)] shadow-[0_0_14px_var(--a1)]" />
             <span>{typed}</span>
