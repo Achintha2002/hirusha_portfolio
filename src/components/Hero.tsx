@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Download, GraduationCap, Mail, MapPin } from "lucide-react";
-import { education, site, skillGroups, stats } from "@/data/site";
+import { education, site, stats } from "@/data/site";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
 function useTyping(words: string[]) {
@@ -24,8 +24,6 @@ function useTyping(words: string[]) {
   }, [txt, del, i, words]);
   return txt;
 }
-
-const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } };
 
 export default function Hero() {
   const typed = useTyping(site.roles);
@@ -129,6 +127,10 @@ export default function Hero() {
                 className="object-cover object-top grayscale"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#202222]/90 via-transparent to-[#202222]/5" aria-hidden="true" />
+              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-[#202222]/70 px-3 py-2 text-xs font-medium text-white backdrop-blur-md sm:left-6 sm:top-6">
+                <span className="h-2 w-2 rounded-full bg-[var(--a1)] shadow-[0_0_10px_var(--a1)]" />
+                Open to internships
+              </div>
               <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-6 sm:left-6 sm:right-6">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Based in</p>
@@ -165,14 +167,7 @@ export default function Hero() {
                   </span>
                 ))}
               </div>
-              <p className="mt-4 text-xs text-[var(--muted)]">
-                {skillGroups.length} areas of focus <span className="px-1 text-[var(--a1)]">/</span> always learning
-              </p>
             </div>
-
-            <p className="border-l-2 border-[var(--a1)] pl-3 text-sm leading-6 text-[var(--muted)]">
-              {site.story[1]}
-            </p>
           </motion.aside>
         </div>
       </div>
