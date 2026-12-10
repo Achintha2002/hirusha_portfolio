@@ -8,7 +8,7 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 
 function useTyping(words: string[]) {
   const [i, setI] = useState(0);
-  const [txt, setTxt] = useState("");
+  const [txt, setTxt] = useState(words[0] ?? "");
   const [del, setDel] = useState(false);
   useEffect(() => {
     const w = words[i];
@@ -117,6 +117,12 @@ export default function Hero() {
             transition={{ duration: 0.65, delay: 0.08 }}
           >
             <div className="absolute -inset-2 rounded-2xl border border-[var(--line)]" aria-hidden="true" />
+            <ArrowUpRight
+              size={38}
+              strokeWidth={2.5}
+              className="absolute -right-4 top-[34%] z-10 text-[var(--a1)] drop-shadow-[0_0_14px_var(--a1)]"
+              aria-hidden="true"
+            />
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#b7b9b6]">
               <Image
                 src="/profile.jpg"
@@ -172,6 +178,9 @@ export default function Hero() {
         </div>
       </div>
 
+      <p className="absolute right-5 top-1/2 hidden -translate-y-1/2 rotate-180 text-[10px] font-medium uppercase tracking-[0.3em] text-[var(--muted)] [writing-mode:vertical-rl] lg:block">
+        Full-stack developer · Sri Lanka
+      </p>
       <motion.a
         href="#about"
         aria-label="Scroll down"
