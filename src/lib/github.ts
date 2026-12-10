@@ -25,22 +25,23 @@ export async function getProjects(): Promise<Project[]> {
         .filter((r) => !r.fork && featured.includes(r.name))
         .map((r) => {
           const fallback = fallbackProjects.find((project) => project.name === r.name);
-          return [r.name, {
-        name: r.name,
-        description: r.description?.trim() || fallback?.description || "No description yet.",
-        language: r.language,
-        stars: r.stargazers_count,
-        topics: r.topics?.length ? r.topics : fallback?.topics ?? [],
-        url: r.html_url,
-        demo: r.homepage && /^https?:\/\//.test(r.homepage) ? r.homepage : "",
-          }] as const;
+          return [
+            r.name,
+            {
+              name: r.name,
+              description: r.description?.trim() || fallback?.description || "No description yet.",
+              language: r.language,
+              stars: r.stargazers_count,
+              topics: r.topics?.length ? r.topics : fallback?.topics ?? [],
+              url: r.html_url,
+              demo: r.homepage && /^https?:\/\//.test(r.homepage) ? r.homepage : "",
+            },
+          ] as const;
         })
     );
-    const selected = featured.flatMap((name) => {
-      const project = repositories.get(name);
-      return project ? [project] : [];
-    });
-    return selected.length ? selected : fallbackProjects;
+    return featured
+      .map((name) => repositories.get(name) ?? fallbackProjects.find((project) => project.name === name))
+      .filter((project): project is Project => project !== undefined);
   } catch {
     return fallbackProjects;
   }
