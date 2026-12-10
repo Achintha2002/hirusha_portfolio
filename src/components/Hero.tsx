@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Download, GraduationCap, Mail, MapPin } from "lucide-react";
 import { education, site, stats } from "@/data/site";
 import { GithubIcon, LinkedinIcon } from "./Icons";
@@ -62,9 +61,9 @@ export default function Hero() {
           </p>
         </motion.div>
 
-        <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.9fr)_minmax(0,1fr)] lg:gap-7">
+        <div className="grid items-stretch gap-5 md:grid-cols-2 lg:gap-7">
           <motion.article
-            className="glass order-2 flex flex-col justify-between p-5 sm:p-6 lg:order-1"
+            className="glass flex flex-col justify-between p-5 sm:p-6"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.15 }}
@@ -110,47 +109,8 @@ export default function Hero() {
             </div>
           </motion.article>
 
-          <motion.div
-            className="relative order-1 mx-auto w-full max-w-sm md:col-span-2 lg:order-2 lg:col-span-1 lg:max-w-none"
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08 }}
-          >
-            <div className="absolute -inset-2 rounded-2xl border border-[var(--line)]" aria-hidden="true" />
-            <ArrowUpRight
-              size={38}
-              strokeWidth={2.5}
-              className="absolute -right-4 top-[34%] z-10 text-[var(--a1)] drop-shadow-[0_0_14px_var(--a1)]"
-              aria-hidden="true"
-            />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#b7b9b6]">
-              <Image
-                src="/profile.jpg"
-                alt={`Portrait of ${site.name}`}
-                fill
-                sizes="(max-width: 768px) 84vw, (max-width: 1024px) 42vw, 32vw"
-                priority
-                className="object-cover object-top grayscale"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#202222]/90 via-transparent to-[#202222]/5" aria-hidden="true" />
-              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-[#202222]/70 px-3 py-2 text-xs font-medium text-white backdrop-blur-md sm:left-6 sm:top-6">
-                <span className="h-2 w-2 rounded-full bg-[var(--a1)] shadow-[0_0_10px_var(--a1)]" />
-                Open to internships
-              </div>
-              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-6 sm:left-6 sm:right-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Based in</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-lg font-semibold text-white">
-                    <MapPin size={16} className="text-[var(--a1)]" /> {site.location}
-                  </p>
-                </div>
-                <span className="mb-1 h-2.5 w-2.5 rounded-full bg-[var(--a1)] shadow-[0_0_16px_var(--a1)]" aria-label="Open to opportunities" />
-              </div>
-            </div>
-          </motion.div>
-
           <motion.aside
-            className="glass order-3 space-y-6 p-5 sm:p-6"
+            className="glass flex flex-col justify-between gap-6 p-5 sm:p-6"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.22 }}
@@ -173,6 +133,17 @@ export default function Hero() {
                   </span>
                 ))}
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--line)] pt-5">
+              <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--a1)] shadow-[0_0_10px_var(--a1)]" />
+                Open to internships
+              </p>
+              <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                <MapPin size={16} className="text-[var(--a1)]" />
+                {site.location}
+              </p>
             </div>
           </motion.aside>
         </div>
