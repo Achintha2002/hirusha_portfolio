@@ -21,7 +21,7 @@ function Counter({ to }: { to: number }) {
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12">
+    <section id="about" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24 lg:px-12">
       <SectionHeading title="About me" subtitle="A little about who I am and where I study." />
       <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-5">

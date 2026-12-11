@@ -34,7 +34,7 @@ export default function Navbar() {
         scrolled ? "glass-strong py-3 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.45)]" : "bg-transparent py-4"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
         {/* Brand */}
         <a href="#home" className="group flex items-center gap-3">
           <span className="grad-bg grid h-10 w-10 place-items-center rounded-xl text-sm font-bold text-white shadow-[0_0_24px_-6px_var(--a1)] transition-transform duration-300 group-hover:scale-105">
@@ -49,7 +49,7 @@ export default function Navbar() {
         {/* Center Navigation Dock */}
         <nav
           aria-label="Main"
-          className="glass hidden items-center gap-0.5 rounded-full px-2 py-1.5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.3)] md:flex"
+          className="glass hidden items-center gap-0.5 rounded-full px-2 py-1.5 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.3)] lg:flex"
         >
           {navLinks.map((l) => {
             const isActive = active === l.id;
@@ -84,7 +84,7 @@ export default function Navbar() {
           </a>
           <ThemeToggle />
           <button
-            className="glass grid h-9 w-9 place-items-center rounded-full md:hidden"
+            className="glass grid h-9 w-9 place-items-center rounded-full lg:hidden"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
           >
@@ -105,7 +105,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             />
             <motion.aside
-              className="fixed inset-y-0 right-0 z-50 flex w-72 flex-col gap-2 border-l border-[var(--line)] bg-[var(--bg)] p-6 shadow-2xl"
+              className="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[calc(100vw-1rem)] flex-col gap-2 border-l border-[var(--line)] bg-[var(--bg)] p-6 shadow-2xl lg:hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}

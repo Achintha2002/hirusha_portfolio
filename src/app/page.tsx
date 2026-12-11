@@ -22,7 +22,7 @@ export default function Home() {
         <About />
         <Suspense
           fallback={
-            <section id="projects" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12" aria-busy="true">
+            <section id="projects" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24 lg:px-12" aria-busy="true">
               <SectionHeading title="Projects" subtitle="Live from my GitHub. Updated every hour." />
               <p className="text-[var(--muted)]">Loading projects...</p>
             </section>

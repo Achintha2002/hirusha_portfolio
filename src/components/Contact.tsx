@@ -45,7 +45,7 @@ export default function Contact() {
     "group flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-white/[0.02] p-4 transition hover:border-[var(--a1)]/40 hover:bg-white/[0.04]";
 
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12">
+    <section id="contact" className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24 lg:px-12">
       <SectionHeading title="Let’s talk" subtitle="Open to internships, freelance work and collaborations." />
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
         <Reveal className="glass relative isolate overflow-hidden p-6 sm:p-8">

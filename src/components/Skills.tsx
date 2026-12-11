@@ -52,7 +52,7 @@ function tierLabel(level: number) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12">
+    <section id="skills" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24 lg:px-12">
       <SectionHeading title="Skills" subtitle="Technologies and tools I use to craft full-stack experiences." />
 
       <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
@@ -75,8 +75,8 @@ export default function Skills() {
                 <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.grad} opacity-60`} />
 
                 {/* Card Header */}
-                <div className="mb-6 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3.5">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex min-w-0 items-center gap-3.5">
                     <span
                       className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${theme.grad} text-[#26332f] shadow-sm transition-transform duration-300 group-hover:scale-105`}
                     >
@@ -87,7 +87,7 @@ export default function Skills() {
                       <p className="text-xs text-[var(--muted)]">{theme.subtitle}</p>
                     </div>
                   </div>
-                  <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${theme.badge}`}>
+                  <span className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${theme.badge}`}>
                     {g.items.length} Skills
                   </span>
                 </div>
