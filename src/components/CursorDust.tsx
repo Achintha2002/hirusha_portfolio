@@ -50,6 +50,13 @@ export default function CursorDust() {
     let accentSoft = "#70dc69";
     let accentBright = "#d3ef75";
 
+    const updatePalette = () => {
+      const styles = getComputedStyle(document.documentElement);
+      accent = styles.getPropertyValue("--a1").trim() || accent;
+      accentSoft = styles.getPropertyValue("--a2").trim() || accentSoft;
+      accentBright = styles.getPropertyValue("--a3").trim() || accentBright;
+    };
+
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
@@ -57,10 +64,7 @@ export default function CursorDust() {
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      const styles = getComputedStyle(document.documentElement);
-      accent = styles.getPropertyValue("--a1").trim() || accent;
-      accentSoft = styles.getPropertyValue("--a2").trim() || accentSoft;
-      accentBright = styles.getPropertyValue("--a3").trim() || accentBright;
+      updatePalette();
     };
 
     const draw = (timestamp: number) => {
@@ -198,6 +202,11 @@ export default function CursorDust() {
     };
 
     resize();
+    const themeObserver = new MutationObserver(() => {
+      updatePalette();
+      requestDraw();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerout", onPointerLeave);
@@ -208,6 +217,7 @@ export default function CursorDust() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerout", onPointerLeave);
       window.removeEventListener("pointerdown", onPointerDown);
+      themeObserver.disconnect();
       if (frameId) window.cancelAnimationFrame(frameId);
       context.clearRect(0, 0, width, height);
     };
