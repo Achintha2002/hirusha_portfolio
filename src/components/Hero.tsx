@@ -37,7 +37,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgba(255,255,255,0.07),transparent_58%)]" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-[var(--a1)] opacity-[0.08] blur-[120px]" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-[1800px]">
         <motion.div
           className="mb-9 sm:mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -47,7 +47,7 @@ export default function Hero() {
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--a1)]">
             Portfolio <span className="px-2 text-[var(--muted)]">/</span> Software Engineer
           </p>
-          <h1 className="mt-4 flex flex-col text-[clamp(2.75rem,10vw,8rem)] font-bold uppercase leading-[0.82] tracking-[-0.075em] sm:flex-row sm:flex-wrap sm:gap-x-5">
+          <h1 className="mt-4 flex flex-col text-[clamp(2.75rem,10.5vw,10.5rem)] font-bold uppercase leading-[0.82] tracking-[-0.075em] sm:flex-row sm:flex-wrap sm:gap-x-5">
             {site.name.split(" ").map((part, index) => (
               <span key={part} className={index === 0 ? "text-[var(--fg)]" : "text-[var(--muted)]"}>
                 {part}
